@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ripe</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <span class="logo">ripe</span>
+      <div class="header-right">
+        <span id="auth-status" class="auth-dot" title="Not signed in"></span>
+        <button id="btn-scan" class="btn-primary">Scan inbox</button>
+      </div>
+    </header>
+
+    <div id="error-banner" class="error-banner hidden"></div>
+
+    <div id="trials-list" class="trials-list"></div>
+
+    <div id="empty-state" class="empty-state hidden">
+      <p>No trial emails found.</p>
+    </div>
+
+    <details id="settings-panel" class="settings-panel">
+      <summary>Settings</summary>
+      <div class="settings-body">
+        <label>
+          Days before trial ends to remind
+          <input id="days-before" type="number" min="0" max="30" value="2" />
+        </label>
+        <label>
+          Calendar
+          <select id="calendar-select">
+            <option value="">Loading…</option>
+          </select>
+        </label>
+        <button id="btn-save-settings" class="btn-secondary">Save</button>
+      </div>
+    </details>
+  </div>
+  <script src="popup.js" type="module"></script>
+</body>
+</html>
